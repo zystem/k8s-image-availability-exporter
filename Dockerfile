@@ -1,4 +1,4 @@
-FROM nimlang/nim:2.2.4-alpine AS builder
+FROM nimlang/nim:2.2.4-alpine@sha256:47a9afd5e2d02f6a48fa13235462cb7356c4a04f7705689829f15b29d3fd8c4b AS builder
 
 WORKDIR /src
 ARG VERSION=0.1.1
@@ -24,7 +24,7 @@ RUN nim c \
     --out:/out/k8s-image-availability-exporter \
     src/k8s_image_availability_exporter.nim
 
-FROM alpine:3.24
+FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
 
 RUN apk add --no-cache ca-certificates curl pcre
 
